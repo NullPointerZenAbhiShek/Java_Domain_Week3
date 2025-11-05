@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quiz Result</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <div class="container">
+        <h2>Quiz Completed!</h2>
+        <p th:text="'Well done, ' + ${username} + '!'"></p>
+        <p th:text="'You scored ' + ${score} + ' out of ' + ${total}"></p>
+        <a class="btn" href="/">Go Home</a>
+    </div>
+</body>
+</html>

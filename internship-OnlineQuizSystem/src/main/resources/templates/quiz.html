@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quiz</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <script src="/js/timer.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h2 th:text="${quiz.title}"></h2>
+
+        <form th:action="@{'/quiz/submit/' + ${quiz.id}}" method="post">
+            <input type="text" name="username" placeholder="Enter your name" required /><br/><br/>
+
+            <div th:each="q, iterStat : ${quiz.questions}">
+                <p th:text="${q.questionText}"></p>
+
+                <label>
+                    <input type="radio" th:name="${'answers[' + iterStat.index + ']'}" value="A" required /> 
+                    <span th:text="${q.optionA}"></span>
+                </label><br/>
+
+                <label>
+                    <input type="radio" th:name="${'answers[' + iterStat.index + ']'}" value="B" required /> 
+                    <span th:text="${q.optionB}"></span>
+                </label><br/>
+
+                <label>
+                    <input type="radio" th:name="${'answers[' + iterStat.index + ']'}" value="C" required /> 
+                    <span th:text="${q.optionC}"></span>
+                </label><br/>
+
+                <label>
+                    <input type="radio" th:name="${'answers[' + iterStat.index + ']'}" value="D" required /> 
+                    <span th:text="${q.optionD}"></span>
+                </label><br/><br/>
+            </div>
+
+            <button type="submit">Submit Quiz</button>
+        </form>
+    </div>
+</body>
+</html>
